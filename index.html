@@ -61,6 +61,12 @@ h1{font-family:var(--script);font-weight:600;font-size:clamp(2.6rem,8vw,4.6rem);
 @keyframes parp{50%{opacity:0}}
 #cerrar{position:sticky;top:0;float:right;margin:-12px -12px 0 8px;width:38px;height:38px;border-radius:50%;border:none;cursor:pointer;background:linear-gradient(180deg,var(--marron),#6b4426);color:var(--papel);font-size:1rem;box-shadow:0 4px 10px rgba(62,36,21,.3)}
 #cerrar:focus-visible{outline:3px solid var(--rosa);outline-offset:3px}
+/* barra de desplazamiento */
+::-webkit-scrollbar{width:13px;height:13px}
+::-webkit-scrollbar-track{background:rgba(243,230,207,.85);border-left:1px solid rgba(138,90,52,.25)}
+::-webkit-scrollbar-thumb{background:linear-gradient(180deg,#d9ad7c,#8a5a34);border-radius:99px;border:3px solid #f3e6cf}
+::-webkit-scrollbar-thumb:hover{background:linear-gradient(180deg,#e6bd8e,#6b4426)}
+@supports not selector(::-webkit-scrollbar){html,.papel{scrollbar-width:thin;scrollbar-color:#b98b5a #f3e6cf}}
 @media (prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
 </style>
 </head>
@@ -100,7 +106,7 @@ h1{font-family:var(--script);font-weight:600;font-size:clamp(2.6rem,8vw,4.6rem);
 const SUBTITULO = "Cada hora de la tarde a las 6:00 p. m. se abre un sobre nuevo pechocha mia, hasta el 20 de diciembre ♥";
 const HORA = 18, HORA_TXT = "6:00 p. m.";
 const ANIO = 2026, MES = 12, PRIMER_DIA = 10;     // el primer sobre es el 10 de diciembre
-const FRASES = [   // una por día: 10, 11, 12 ... 20 (puedes cambiarlas)
+const FRASES = [
   "moshitooooooooo primera frasesita amor, eres como el sol en su punto mas alto, ya que iluminas mi vida a cada rato",
   "otro hermosa mia, habershhhh ummmmmm que te parece, flor de mi vida y de mi corazon eres tan hermosa y bella como una rosa pechocha",
   "moshito moshito de dia eres una y de noche otra ya que iluminas como el mismo sol de dia y como la luna de noche hermosaaaaa",
