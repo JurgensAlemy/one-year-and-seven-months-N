@@ -26,15 +26,25 @@ h1{font-family:var(--script);font-weight:600;font-size:clamp(2.2rem,7vw,3.6rem);
 #arbol{position:relative;z-index:2;margin:6px auto 70px;width:min(94vw,560px,max(300px,calc((100dvh - 200px) * .8)));aspect-ratio:560/700}
 #arbol svg{position:absolute;inset:0;width:100%;height:100%;filter:drop-shadow(0 14px 14px rgba(31,59,77,.25))}
 .bola,.estrella{position:absolute;transform:translate(-50%,-50%);border:none;background:none;cursor:pointer;transition:transform .25s,filter .4s}
-.bola{width:8.6%;aspect-ratio:1;border-radius:50%;color:#fff;font-family:var(--script);font-weight:600;font-size:clamp(.95rem,3.4vw,1.4rem);display:grid;place-items:center;text-shadow:0 1px 2px rgba(0,0,0,.5);box-shadow:0 4px 8px rgba(0,0,0,.3);
-  background:radial-gradient(circle at 34% 28%,rgba(255,255,255,.9) 0 8%,transparent 20%),radial-gradient(circle at 50% 50%,var(--c) 0 55%,color-mix(in srgb,var(--c) 55%,#000) 100%)}
-.bola::before{content:"";position:absolute;top:-9%;left:50%;width:34%;height:16%;transform:translateX(-50%);background:linear-gradient(#f0d27a,#b88a2e);border-radius:3px 3px 1px 1px}
+.bola{--det:linear-gradient(transparent,transparent);width:8.8%;aspect-ratio:1;border-radius:50%;color:#fff;font-family:var(--script);font-weight:600;font-size:clamp(.95rem,3.4vw,1.4rem);display:grid;place-items:center;text-shadow:0 1px 2px rgba(0,0,0,.55);
+  background:radial-gradient(ellipse 28% 18% at 32% 24%,rgba(255,255,255,.95),rgba(255,255,255,0)),radial-gradient(circle at 74% 82%,rgba(255,255,255,.3) 0 9%,transparent 22%),var(--det),radial-gradient(circle at 38% 32%,color-mix(in srgb,var(--c) 62%,#fff) 0,var(--c) 42%,color-mix(in srgb,var(--c) 42%,#000) 100%);
+  box-shadow:0 6px 9px rgba(0,0,0,.38),inset -3px -5px 9px rgba(0,0,0,.28),inset 2px 3px 6px rgba(255,255,255,.3)}
+.bola.v1{--det:repeating-linear-gradient(135deg,rgba(255,255,255,.28) 0 5%,transparent 5% 14%)}
+.bola.v2{--det:linear-gradient(0deg,transparent 34%,rgba(240,210,122,.95) 34% 39%,transparent 39% 58%,rgba(255,255,255,.7) 58% 62%,transparent 62%)}
+.bola::before{content:"";position:absolute;top:-10%;left:50%;width:32%;height:17%;transform:translateX(-50%);background:linear-gradient(90deg,#9c7424,#f6dd8a 45%,#9c7424);border-radius:3px 3px 1px 1px;box-shadow:0 1px 2px rgba(0,0,0,.4)}
+.bola::after{content:"";position:absolute;top:-33%;left:50%;width:24%;aspect-ratio:1;transform:translateX(-50%);border:2px solid #d9b25a;border-radius:50%;border-bottom-color:transparent}
+.bola .n{position:relative;z-index:1}
 .bola:hover,.estrella:hover{transform:translate(-50%,-50%) scale(1.14)}
-.estrella{width:14%;aspect-ratio:1;display:grid;place-items:center;font-family:var(--script);font-weight:600;font-size:clamp(.9rem,3vw,1.3rem);color:#7a4d00;filter:drop-shadow(0 0 10px rgba(255,214,90,.9))}
-.estrella svg{position:absolute;inset:0;width:100%;height:100%;filter:none}
-.estrella span{position:relative;top:6%}
-.bloq{filter:grayscale(.75) brightness(.88);opacity:.85}
-.bola.bloq::after,.estrella.bloq::after{content:"🔒";position:absolute;right:-8%;bottom:-8%;font-size:.6em}
+.estrella{width:15%;aspect-ratio:1;display:grid;place-items:center;font-family:var(--script);font-weight:600;font-size:clamp(.9rem,3vw,1.3rem);color:#7a4d00;filter:drop-shadow(0 0 12px rgba(255,214,90,.95))}
+.estrella svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible;filter:none}
+.estrella .halo{transform-origin:50% 50%;animation:halo 2.6s ease-in-out infinite}
+@keyframes halo{50%{transform:scale(1.18);opacity:.7}}
+.estrella .n{position:relative;top:7%;z-index:1;text-shadow:0 1px 0 rgba(255,255,255,.6)}
+.cand{display:none;position:absolute;right:-8%;bottom:-8%;font-size:.6em;font-style:normal;z-index:2}
+.bloq .cand{display:block}
+.bloq{filter:grayscale(.7) brightness(.9);opacity:.88}
+.luz{animation:tw 2.4s ease-in-out infinite}
+@keyframes tw{50%{opacity:.25}}
 .nuevo{animation:resp 1.6s ease-in-out infinite}
 @keyframes resp{0%,100%{box-shadow:0 4px 8px rgba(0,0,0,.3),0 0 0 0 rgba(255,255,255,.9)}50%{box-shadow:0 4px 8px rgba(0,0,0,.3),0 0 22px 9px rgba(255,255,255,.95)}}
 .estrella.nuevo{animation:brillo 1.4s ease-in-out infinite}
@@ -52,6 +62,14 @@ h1{font-family:var(--script);font-weight:600;font-size:clamp(2.2rem,7vw,3.6rem);
 .cursor{display:inline-block;width:2px;height:1em;background:var(--marron);margin-left:2px;vertical-align:-3px;animation:parp .8s steps(1) infinite}
 @keyframes parp{50%{opacity:0}}
 #cerrar{position:sticky;top:0;float:right;margin:-12px -12px 0 8px;width:38px;height:38px;border-radius:50%;border:none;cursor:pointer;background:linear-gradient(180deg,var(--marron),#6b4426);color:var(--papel);font-size:1rem;box-shadow:0 4px 10px rgba(62,36,21,.3)}
+/* barra de desplazamiento */
+::-webkit-scrollbar{width:13px;height:13px}
+::-webkit-scrollbar-track{background:rgba(236,247,253,.9);border-left:1px solid rgba(127,178,207,.45)}
+::-webkit-scrollbar-thumb{background:linear-gradient(180deg,#bfe3f6,#4f93cf);border-radius:99px;border:3px solid #ecf7fd}
+::-webkit-scrollbar-thumb:hover{background:linear-gradient(180deg,#d6eefb,#3b7fba)}
+.papel::-webkit-scrollbar-track{background:rgba(243,230,207,.85);border-left:1px solid rgba(138,90,52,.25)}
+.papel::-webkit-scrollbar-thumb{background:linear-gradient(180deg,#d9ad7c,#8a5a34);border:3px solid #f3e6cf}
+@supports not selector(::-webkit-scrollbar){html{scrollbar-width:thin;scrollbar-color:#6fb0d8 #ecf7fd}.papel{scrollbar-width:thin;scrollbar-color:#b98b5a #f3e6cf}}
 @media (prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
 </style>
 </head>
@@ -69,17 +87,12 @@ h1{font-family:var(--script);font-weight:600;font-size:clamp(2.2rem,7vw,3.6rem);
 <div id="arbol">
   <svg viewBox="0 0 560 700" aria-hidden="true">
     <defs>
-      <linearGradient id="v" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#1f6b43"/><stop offset=".5" stop-color="#2f9158"/><stop offset="1" stop-color="#1b5c3a"/></linearGradient>
+      <linearGradient id="tronco" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#4a2a14"/><stop offset=".45" stop-color="#8a5a34"/><stop offset="1" stop-color="#3e2310"/></linearGradient>
+      <radialGradient id="monte" cx=".5" cy=".3" r=".7"><stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#d4e8f5"/></radialGradient>
     </defs>
-    <rect x="250" y="630" width="60" height="55" rx="4" fill="#7a4a2a"/>
-    <g fill="url(#v)" stroke="#16513a" stroke-width="3" stroke-linejoin="round">
-      <polygon points="280,320 20,640 540,640"/><polygon points="280,230 70,560 490,560"/>
-      <polygon points="280,150 125,400 435,400"/><polygon points="280,75 175,250 385,250"/>
-    </g>
-    <g fill="#fff" opacity=".9">
-      <ellipse cx="280" cy="250" rx="102" ry="9"/><ellipse cx="280" cy="400" rx="150" ry="10"/>
-      <ellipse cx="280" cy="560" rx="205" ry="11"/><ellipse cx="280" cy="640" rx="255" ry="11"/>
-    </g>
+    <rect x="250" y="630" width="60" height="62" rx="5" fill="url(#tronco)"/>
+    <g id="base" fill="#0b3a27"></g><g id="ramas"></g><g id="luces"></g>
+    <ellipse cx="280" cy="692" rx="258" ry="26" fill="url(#monte)"/>
   </svg>
 </div>
 
@@ -100,7 +113,7 @@ h1{font-family:var(--script);font-weight:600;font-size:clamp(2.2rem,7vw,3.6rem);
 const SUBTITULO = "Cada noche a las 7:00 p. m. se abre una bolita nueva mi reina hermosa, atenta atenta. Eso si la estrella se abre a la medianoche del 24 ♥";
 const HORA = 19, HORA_TXT = "7:00 p. m.";
 const ANIO = 2026, MES = 12, PRIMER_DIA = 10;     // la primera bolita es el 10 de diciembre
-const FRASES = [   // una por día: 10, 11, 12 ... 24 (puedes cambiarlas)
+const FRASES = [
   "espero y esta navidad sea casi tan encantadora como tu aunque lo dudo my love",
   "pechocha mia, en esta navidad te veo mas hermosa que la pasada, se nota que mi amor por ti crece y crece asi como tu belleza my love",
   "como te encanta la sal con limon hermosa, a mi encantas tu pechocha mia",
@@ -148,12 +161,13 @@ ITEMS.forEach((x, k) => {
   const b = document.createElement('button'); b.type = 'button';
   if(x.estrella){
     b.className = 'estrella'; b.style.left = (280/560*100) + '%'; b.style.top = (58/700*100) + '%';
-    b.innerHTML = '<svg viewBox="0 0 100 100"><defs><linearGradient id="o" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffe98a"/><stop offset="1" stop-color="#e0a81f"/></linearGradient></defs><polygon points="50,2 62,36 98,36 69,57 80,93 50,72 20,93 31,57 2,36 38,36" fill="url(#o)" stroke="#c48a10" stroke-width="2" stroke-linejoin="round"/></svg><span>25</span>';
+    b.innerHTML = '<svg viewBox="0 0 100 100"><defs><linearGradient id="o" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff0a0"/><stop offset=".55" stop-color="#ffcf3f"/><stop offset="1" stop-color="#d8920f"/></linearGradient><radialGradient id="h"><stop offset="0" stop-color="#fff6c0" stop-opacity=".95"/><stop offset="1" stop-color="#ffd65a" stop-opacity="0"/></radialGradient></defs><circle class="halo" cx="50" cy="52" r="78" fill="url(#h)"/><polygon points="50,2 62,36 98,36 69,57 80,93 50,72 20,93 31,57 2,36 38,36" fill="url(#o)" stroke="#c48a10" stroke-width="2" stroke-linejoin="round"/><polygon points="50,16 58,38 82,38 63,52 70,76 50,62 30,76 37,52 18,38 42,38" fill="#fff6c8" opacity=".5"/></svg><span class="n">25</span><em class="cand">🔒</em>';
     b.setAttribute('aria-label', 'La estrella de Navidad');
   } else {
     const [px, py] = POS[k];
     b.className = 'bola'; b.style.left = (px/560*100) + '%'; b.style.top = (py/700*100) + '%';
-    b.style.setProperty('--c', COLORES[k % COLORES.length]); b.textContent = x.id;
+    b.style.setProperty('--c', COLORES[k % COLORES.length]); b.classList.add('v' + (k % 3));
+    b.innerHTML = '<span class="n">' + x.id + '</span><em class="cand">🔒</em>';
     b.setAttribute('aria-label', 'Bolita del ' + x.id + ' de diciembre');
   }
   x.b = b;
@@ -212,6 +226,37 @@ function cerrar(){ escribiendo++; carta.classList.remove('ver'); }
 $('#cerrar').addEventListener('click', cerrar);
 carta.addEventListener('click', e => { if(e.target === carta) cerrar(); });
 addEventListener('keydown', e => { if(e.key === 'Escape') cerrar(); });
+
+/* árbol: ramas de pino dibujadas una por una, con nieve y lucecitas */
+(function(){
+  const NS = 'http://www.w3.org/2000/svg';
+  const base = $('#base'), g = $('#ramas'), lz = $('#luces');
+  let sem = 11; const R = () => (sem = sem * 16807 % 2147483647) / 2147483647;
+  const nodo = (tag, at, pad) => { const e = document.createElementNS(NS, tag); for(const k in at) e.setAttribute(k, at[k]); pad.appendChild(e); return e; };
+  const verdes = ['#0d3f2b','#12502f','#185f3b','#1f6f47','#287f52','#32905f'];
+  const tiers = [[75,262,100],[150,408,150],[230,560,204],[315,626,256]];   // [arriba, base, mitad del ancho]
+  tiers.forEach(([ya, yb, hw]) => nodo('polygon', { points: `280,${ya} ${280 - hw * .9},${yb} ${280 + hw * .9},${yb}` }, base));
+  for(let t = tiers.length - 1; t >= 0; t--){
+    const [ya, yb, hw] = tiers[t], filas = 10;
+    for(let f = filas; f >= 0; f--){
+      const y = ya + (yb - ya) * f / filas, alc = hw * (f + .5) / (filas + .5), n = 2 + Math.round(f * .75);
+      for(const lado of [-1, 1]) for(let i = 1; i <= n; i++){
+        const u = i / n, tx = 280 + lado * alc * u * (.86 + R() * .22), ty = y + 16 + 22 * u + R() * 8;
+        const rx = 280 + lado * alc * u * .3, ry = y - 6 + R() * 4, w = 7 + R() * 6;
+        const dx = tx - rx, dy = ty - ry, L = Math.hypot(dx, dy), px = -dy / L * w, py = dx / L * w, mx = rx + dx * .5, my = ry + dy * .38;
+        nodo('path', { d: `M${rx} ${ry}Q${mx + px} ${my + py} ${tx} ${ty}Q${mx - px} ${my - py} ${rx} ${ry}Z`, fill: verdes[Math.min(5, Math.floor(R() * 3 + u * 2.4))], stroke: '#0a3322', 'stroke-width': .6 }, g);
+        nodo('path', { d: `M${rx} ${ry}Q${mx} ${my - 1} ${tx} ${ty}`, fill: 'none', stroke: '#6fc08a', 'stroke-width': .9, opacity: .28 }, g);
+        if(R() < .5){ const cx = mx + dx * .28, cy = my - w * .55; nodo('ellipse', { cx, cy, rx: 5 + R() * 7, ry: 2.6, fill: '#fff', opacity: .88, transform: `rotate(${Math.atan2(dy, dx) * 57.3} ${cx} ${cy})` }, g); }
+      }
+    }
+  }
+  const luces = ['#fff2b0','#ff9ab0','#9fd8ff','#ffd27a'];
+  for(let i = 0; i < 46; i++){
+    const [ya, yb, hw] = tiers[Math.floor(R() * 4)], y = ya + (yb - ya) * (.2 + R() * .72), x = 280 + (R() * 2 - 1) * hw * (y - ya) / (yb - ya) * .85, c = luces[i % 4];
+    const gr = nodo('g', { class: 'luz', style: `animation-delay:-${(R() * 2.4).toFixed(2)}s` }, lz);
+    nodo('circle', { cx: x, cy: y, r: 7, fill: c, opacity: .3 }, gr); nodo('circle', { cx: x, cy: y, r: 2.6, fill: c }, gr);
+  }
+})();
 
 /* nieve cayendo */
 (function(){
